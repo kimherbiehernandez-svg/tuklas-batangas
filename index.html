@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover beaches, heritage, mountains, and hidden gems in Batangas.">
+
+  <title>Tuklas Batangas | Discover Batangas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#home">
+    <span class="brand-mark">TB</span>
+    <span>TUKLAS <b>BATANGAS</b></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+    aria-label="Toggle navigation" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#map-section">Map</a>
+    <a href="#itinerary">Itinerary</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About Us</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-shade"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow light">YOUR NEXT ADVENTURE STARTS HERE</p>
+
+      <h1>Discover the<br><em>beauty of Batangas.</em></h1>
+
+      <p class="hero-copy">
+        From peaceful beaches to rich heritage and mountain trails,
+        find a place worth discovering.
+      </p>
+
+      <a class="button button-primary" href="#destinations">
+        Explore destinations ↗
+      </a>
+    </div>
+
+    <div class="hero-note">
+      <span class="note-dot"></span>
+      Explore the heart of Southern Luzon
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="intro section-wrap">
+    <div>
+      <p class="eyebrow">KUMUSTA, BATANGAS?</p>
+      <h2>Find your kind<br>of <em>escape.</em></h2>
+    </div>
+
+    <p class="intro-text">
+      Tuklas Batangas is your simple guide to the province's
+      memorable places. Browse destinations, learn what makes
+      each spot special, and build a trip that fits your interests.
+    </p>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section-wrap destinations-section" id="destinations">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PLACES TO GO</p>
+        <h2>Explore destinations</h2>
+      </div>
+      <span class="result-count" id="resultCount">All destinations</span>
+    </div>
+
+    <div class="search-filter">
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Search places or municipalities..."
+          aria-label="Search destinations">
+      </label>
+
+      <div class="filter-list" id="categoryFilters">
+
+        <button class="filter-chip selected" data-category="All">All</button>
+        <button class="filter-chip" data-category="Beaches">Beaches</button>
+        <button class="filter-chip" data-category="Heritage">Heritage</button>
+        <button class="filter-chip" data-category="Mountains">Mountains</button>
+        <button class="filter-chip" data-category="Nature & Adventure">Nature & Adventure</button>
+        <button class="filter-chip" data-category="Religious Sites">Religious Sites</button>
+
+      </div>
+    </div>
+
+    <div class="destination-grid" id="destinationGrid"></div>
+
+    <p class="empty-state hidden" id="emptyState">
+      No destinations found. Try another search or category.
+    </p>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section" id="map-section">
+    <div class="section-wrap map-inner">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow light">FIND YOUR WAY</p>
+          <h2>Batangas, on the map</h2>
+        </div>
+
+        <p class="map-description">
+          Select a marker to preview a destination and explore
+          where it is located.
+        </p>
+      </div>
+
+      <div id="map" aria-label="Interactive map of Batangas"></div>
+
+      <p class="map-credit">
+        Map data © OpenStreetMap contributors
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ITINERARY -->
+  <section class="section-wrap itinerary-section" id="itinerary">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MAKE IT YOUR TRIP</p>
+        <h2>Your itinerary</h2>
+      </div>
+
+      <p class="section-subtext">
+        Add places from the destination cards and arrange your stops.
+      </p>
+    </div>
+
+    <div class="planner">
+
+      <div class="planner-top">
+        <div>
+          <span class="planner-label">MY TRAVEL PLAN</span>
+          <h3>Your Batangas trip</h3>
+        </div>
+
+        <button class="text-button" id="clearItinerary">
+          Clear plan
+        </button>
+      </div>
+
+      <ol class="itinerary-list" id="itineraryList">
+        <li class="planner-empty">
+          Your itinerary is empty. Add a destination to get started.
+        </li>
+      </ol>
+
+      <div class="planner-bottom">
+        <span id="itineraryCount">0 destinations added</span>
+
+        <button class="button button-dark" id="printItinerary">
+          Print itinerary ↗
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A LITTLE INSPIRATION</p>
+          <h2>Batangas in pictures</h2>
+        </div>
+
+        <p class="section-subtext">
+          A glimpse of the places and experiences waiting for you.
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT AND FEEDBACK -->
+  <section class="feedback-section section-wrap" id="about">
+
+    <div class="about-copy">
+      <p class="eyebrow light">ABOUT TUKLAS BATANGAS</p>
+
+      <h2>Discover local.<br><em>Experience more.</em></h2>
+
+      <p>
+        Tuklas Batangas is a tourism information website created
+        to introduce visitors to the province's natural attractions,
+        history, and culture. We hope it inspires you to explore
+        responsibly and appreciate local communities.
+      </p>
+
+      <div class="about-tag">Made for curious travelers ♡</div>
+    </div>
+
+    <div class="feedback-card">
+      <p class="eyebrow">WE'D LOVE YOUR FEEDBACK</p>
+      <h3>Help us make it better.</h3>
+
+      <form id="feedbackForm">
+
+        <label>
+          Name <span>(optional)</span>
+          <input type="text" id="feedbackName" placeholder="Your name">
+        </label>
+
+        <label>
+          Email <span>(optional)</span>
+          <input type="email" id="feedbackEmail" placeholder="you@example.com">
+        </label>
+
+        <label>
+          Rating
+          <select id="feedbackRating" required>
+            <option value="">Choose a rating</option>
+            <option value="5">★★★★★ — Excellent</option>
+            <option value="4">★★★★ — Good</option>
+            <option value="3">★★★ — Okay</option>
+            <option value="2">★★ — Needs improvement</option>
+            <option value="1">★ — Poor</option>
+          </select>
+        </label>
+
+        <label>
+          Comments or suggestions
+          <textarea id="feedbackComments" rows="3"
+            placeholder="Tell us what you think..." required></textarea>
+        </label>
+
+        <button class="button button-primary" type="submit">
+          Send feedback ↗
+        </button>
+
+        <p class="form-message" id="feedbackMessage" role="status"></p>
+      </form>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <a class="brand footer-brand" href="#home">
+    <span class="brand-mark">TB</span>
+    <span>TUKLAS <b>BATANGAS</b></span>
+  </a>
+
+  <p>Discover the places. Appreciate the stories. Explore Batangas.</p>
+  <span class="footer-copy">© 2026 Tuklas Batangas · Student project</span>
+</footer>
+
+<!-- DESTINATION DIALOG -->
+<dialog id="destinationDialog" class="destination-dialog">
+  <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+  <div id="dialogContent"></div>
+</dialog>
+
+<!-- IMAGE DIALOG -->
+<dialog id="imageDialog" class="image-dialog">
+  <button class="dialog-close" id="imageClose" aria-label="Close">×</button>
+  <img id="largeImage" alt="">
+  <p id="largeImageCaption"></p>
+</dialog>
+
+<!-- JAVASCRIPT LIBRARIES -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
